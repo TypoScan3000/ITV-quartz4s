@@ -11,13 +11,13 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v2
-    - uses: olafurpg/setup-scala@v11
+    - uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2
+    - uses: olafurpg/setup-scala@3d6c824bc1a3ffa8bde6bf8b4865cb4387e3ac31 # v11
       with:
         java-version: openjdk@1.11
 
     - name: Cache Coursier dependencies
-      uses: actions/cache@v1
+      uses: actions/cache@f5ce41475b483ad7581884324a6eca9f48f8dcc7 # v1
       with:
        path: ~/.cache/coursier
        key: ${{ runner.os }}-${{ github.ref }}-coursier
@@ -25,7 +25,7 @@ jobs:
         ${{ runner.os }}-${{ github.ref }}-coursier
 
     - name: Cache Ivy dependencies
-      uses: actions/cache@v1
+      uses: actions/cache@f5ce41475b483ad7581884324a6eca9f48f8dcc7 # v1
       with:
         path: ~/.ivy2/cache
         key: ${{ runner.os }}-${{ github.ref }}-ivy2
