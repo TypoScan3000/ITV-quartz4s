@@ -19,7 +19,7 @@ trait PrimitiveDecoders {
   implicit val stringDecoder: JobDecoder[String] = (path: Chain[String], jobData: PartiallyDecodedJobData) =>
     Either.fromOption(
       jobData.value.get(path),
-      new NoSuchElementException(s"Value missing at path `${path.mkString_(".")}``")
+      new NoSuchElementException(s"Value missing at path `${path.mkString_(".")}`")
     )
   implicit val booleanDecoder: JobDecoder[Boolean] =
     stringDecoder.emap(tryDecode(_.toBoolean))
